@@ -258,6 +258,24 @@ function recalcAllPoints() {
   recalc();
 }
 
+// ─── Admin: reset DB ───────────────────────────────────────────────────────────
+// POST /admin/reset — borra todos los usuarios y predicciones
+app.post('/admin/reset', (req, res) => {
+  const { admin_key } = req.body;
+  const ADMIN_KEY = process.env.ADMIN_KEY || 'admin123';
+  if (admin_key !== ADMIN_KEY) return res.status(403).json({ error: 'No autorizado' });
+  const db = getDb();
+  try {
+    db.prepare(`DELETE FROM predictions`).run();
+    db.prepare(`DELETE FROM champion_predictions`).run();
+    db.prepare(`DELETE FROM leaderboard`).run();
+    db.prepare(`DELETE FROM users`).run();
+    res.json({ ok: true, message: 'DB limpiada correctamente' });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 // ─── Admin: resultado manual ────────────────────────────────────────────────────
 // POST /admin/result — setear resultado manualmente (sin API)
 app.post('/admin/result', (req, res) => {
