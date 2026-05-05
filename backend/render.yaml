@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: prode-mundial-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: FRONTEND_URL
+        value: https://tu-prode.netlify.app   # ← cambiar por URL real de Netlify
+      - key: FOOTBALL_API_KEY
+        sync: false   # cargar manualmente en dashboard de Render
+      - key: ADMIN_KEY
+        sync: false
+      - key: DB_PATH
+        value: /opt/render/project/src/prode.db
